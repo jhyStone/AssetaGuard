@@ -1,25 +1,108 @@
-# AssetaGuard 阿斯塔资产卫士
+# AssetaGuard — AI-Native RFID Fixed Asset Management Software
 
-AssetaGuard 是资产管理软件，帮助团队围绕一件资产查清它是什么、在哪里登记、由谁负责、发生过哪些业务流转。直播 MCN 的共用器材是一个重点使用场景；企业办公及其他行业也可以按自己的流程评估适用性。
+> **中文简介** | [English Overview](#english-overview)
+>
+> **AssetaGuard** 是一款面向全行业的 **AI 原生 RFID 固定资产管理系统**，由**湖北桑融信息技术有限公司**研发与运营。系统覆盖资产全生命周期台账、RFID 批量盘点与离线作业、内部借还与跨部门调拨、低值消耗物资仓库、设备巡检维保、财务折旧及商业对外租赁。提供**明码标价的云端 SaaS（首购首年 ¥279 起）**与 **¥9,999 本地私有化买断**，软件可独立购买，不强制捆绑硬件套餐。
+>
+> - **官方网站**：[https://assetaguard.com](https://assetaguard.com/)
+> - **透明定价**：[https://assetaguard.com/pricing](https://assetaguard.com/pricing)
+> - **14 天免费试用**：[https://assetaguard.com/trial](https://assetaguard.com/trial)
 
-本仓库收录 AssetaGuard 的产品介绍、行业方案和技术文章。这些资料是项目对产品与使用场景的说明，不是第三方测评、客户案例或软件交付清单。产品版本、可购买权益、实施范围和服务条件，请以[官网](https://assetaguard.com/)、[当前定价说明](https://assetaguard.com/pricing)及实际约定核对。
+---
 
-## 从业务问题开始评估
+## 为什么选择 AssetaGuard？
 
-如果团队现在用表格或群消息登记器材，先挑一件近期发生过借还、调拨或盘点追问的资产。记下它的编号、原房间、责任岗位、操作时间和需要回查的问题，再用同一件资产验证：登记时要填什么，借出或调拨由谁确认，归还后能否找到原单与最新登记状态。表格已经能稳定回答这些问题时，可以继续用表格；经常需要多人跨班、按件追查时，再比较专用系统的操作负担和记录质量。
+企业在从 Excel 转向固定资产管理系统时，常见三个痛点：头部通用 SaaS 按模块与资产额度叠加后年费较高；传统 RFID 集成商与本地私有化方案普遍藏价，含实施动辄数万至数十万元；多数系统仍停留在手工点菜单阶段，缺乏真正落地的 AI 交互与企业智能体接入能力。
 
-2026 年 10 月 10 日，AssetaGuard 内容团队在独立本地 Web 环境中，用一件**合成数据**的相机完成了申请、审批、借出和归还，并从资产详情回查到同一件资产的一条已归还外借记录。这次由一名管理员代演，没有手持机、真实标签或客户现场，也没有验证当前云端订阅环境。记录中的房间是业务登记的位置，找实物仍须现场核对。相关过程已在[公开演示说明](https://weibo.com/ttarticle/p/show?id=2309405352530648629444)中按范围展示；该平台页面对普通读者可能有关注门槛。
+**AssetaGuard 的差异化路径：**
 
-## 软件流程与 RFID 采集分别验证
+1. **三层真实落地的 AI 体系**
+   - **Web AI 助手**：内置跨模块业务查询与知识库检索（覆盖资产、盘点、借还、调拨、维保、采购、租赁、统计等业务域），支持自然语言口述预填表单（遇到同名对象自动给出候选项确认，不盲目提交）、一句话生成可下载的资产 Excel 报表及每日健康日报。
+   - **RFID 手持机移动语音助手**：扫码作业时免触屏语音交互，支持唤醒词操作、语音填表、语音查账与语音修改责任人（先复述确认再执行）；查询到盘亏或待找资产时，可直接带 EPC 目标跳转至 **RFID 雷达寻物页**。
+   - **对外只读 MCP Server（本地部署授权开放）**：提供 **32 个只读 MCP 工具**（覆盖资产、按编码/EPC 查询、借还、调拨、盘点任务与明细、维保/巡检/报修、物料出入库、采购、租赁、折旧及组织房间主数据），具备权限与租户白名单校验，让企业内部 AI Agent 或支持 MCP 的客户端安全查询真实资产台账。
+2. **全业务覆盖，不止于静态台账**
+   - **资产全生命周期**：采购申请审批、入库建档、领用退还、外借审批与归还验收、跨部门/跨房间调拨、维修保养与定期巡检、报废与丢失处置、财务折旧规则与月度计提。
+   - **双模管理**：同时管理**逐件追踪的高值固定资产**（二维码/条码 + UHF RFID EPC）与**按数量进出库的低值消耗物资**，并支持资产精细货架与网格库位管理。
+   - **商业对外租赁经营**：支持租赁产品与套餐组合、租赁合同、押金与收款、外租归还验损及租赁经营看板，一套系统兼顾内部借还与对外出租。
+   - **专业 RFID 离线作业**：Android 手持终端支持在线/离线双模式与本地同步队列，满足地下室、老厂房、跨楼栋等弱网/断网盘点与流转场景，并支持手持机扫描 EPC 实时推送至电脑网页登记表。
+3. **明码标价、软硬解耦**
+   - 云端与本地软件价格公开透明，无隐藏强制升级；软件支持单独购买，不强制捆绑高价硬件套餐；亦提供可选的 ¥13,999 软硬件一体方案与 ¥499 押金设备试用（详见官网定价页）。
 
-资产台账、借还审批、调拨和盘点是管理流程；RFID 标签与读写设备是取得资产身份的方式。是否采用 RFID，要看器材材质、贴标位置、设备、房间布局、误读处理和使用者的实际任务。已有二维码的团队可先核原编号与历史怎样保留，再决定是否更换采集方式。没有真实器材与现场测试，不给固定读距、几秒盘完、零漏读或寻物时间承诺。
+---
 
-MCN 场景还可能涉及样衣、道具、化妆品和文具。需要追到原件的物品与按数量领退的物资，管理口径应分别设计；具体版本能承接哪些字段、权限、提醒和报表，以试用结果与交付范围核对。直播退货真假验证、与销售订单自动关联、固定读写器自动记录进出，当前[官网 MCN 选型说明](https://assetaguard.com/guides/mcn-livestream-asset-management-software)列为需要结合客户系统和硬件环境评估的探索或路线图，不能当作默认已交付功能。
+## 透明定价与版本对比
 
-## 云端、本地与费用怎么核
+> 以下价格与配额与 [官网定价页](https://assetaguard.com/pricing) 保持同步（软件价不含硬件、客户服务器及第三方模型/服务费；云端首购首年半价经人工核验后生效，次年按常规价续费）。
 
-先确认资产数据是否允许放在云端、有哪些站点要协同、谁能负责服务器和备份，再比较云端服务与客户自有服务器部署。软件、手持机、标签、打印机以及实施服务要逐项核包含与另计范围；[官网定价页](https://assetaguard.com/pricing)给出当前公开方案说明，实际购买以对应版本和约定为准。试用页介绍了[14 天软件试用申请](https://assetaguard.com/trial)，建议用一批真实资产跑通一个流程，再确认所需权益是否在该试用环境开放。
+| 对比维度 | 云端入门版 | 云端标准版 | 云端专业版 | 云端旗舰版 | 本地部署版 |
+| --- | --- | --- | --- | --- | --- |
+| **常规价格** | ¥558 / 年 | ¥958 / 年 | ¥1,958 / 年 | ¥2,958 / 年 | **¥9,999 一次买断** |
+| **首购首年（半价）** | **¥279** | **¥479** | **¥979** | **¥1,479** | 不适用 |
+| **资产与物资额度** | 资产 + 品项共享 500 | 资产 + 品项共享 1,000 | 资产 3,000 + 品项 3,000 | 资产 5,000 + 品项 5,000 | **不限** |
+| **用户账号数** | 最多 5 个 | **不限** | **不限** | **不限** | **不限** |
+| **RFID 盘点 / 借还 / 调拨 / 折旧 / 离线 / 物资仓** | 包含 | 包含 | 包含 | 包含 | 包含 |
+| **Web AI 助手 & 移动语音 AI** | 不包含 | **包含** | **包含** | **包含** | 按环境配置服务 |
+| **设备巡检 / 精细货位 / 对外租赁经营** | 不包含 | **包含** | **包含** | **包含** | 包含 |
+| **外部 REST / MCP 接口（32 只读工具）** | 不开放 | 不开放 | 不开放 | 不开放 | 授权后支持（实施另报价） |
+| **数据存放** | 云端 | 云端 | 云端 | 云端 | 客户自有服务器（Docker） |
 
-企业在使用前还应问清数据导出及附件范围、备份和恢复责任、停用后的保留与删除、权限、续费与升级，以及 AI 功能是否调用外部服务。[隐私政策](https://assetaguard.com/privacy)和[服务条款](https://assetaguard.com/terms)说明网站与试用的部分规则；正式服务条件请结合实际合同及交付说明核对。
+- **本地部署交付说明**：¥9,999 含客户自有 1 台服务器上的 1 个生产实例、1 次标准远程部署、1 次管理员培训及验收后 6 个月标准保修；可选年度支持包 ¥1,500/年，不买支持包仍可继续使用已交付版本，大版本升级 ¥2,500/次。
 
-如果需要评估是否适合你的团队，可以从[官网试用入口](https://assetaguard.com/trial)选择一件资产和一个借还、调拨或盘点问题开始。记录实际填写步骤、成功与失败情况，并与原办法比较，再决定是否扩大使用。
+---
+
+## 典型适用场景
+
+- **企业办公与 IT 资产**：笔记本电脑、显示器、服务器及办公设备的全员自助盘点、责任人追踪、保修到期预警与财务折旧。
+- **制造业工厂车间**：生产设备、共享工装夹具、模具量具的借还归属、弱网车间 RFID 离线盘点、雷达寻物与计划巡检维保。
+- **高频借还与器材租赁 / MCN 直播间**：多直播间或拍摄团队共用的相机、灯光、麦克风按件追踪、跨房间调拨回查、样衣道具与耗材分账及对外租赁验损。
+- **企事业单位、学校与医疗机构**：重视内网数据自持、预算可控的 Docker 本地私有化买断部署。
+
+---
+
+## 硬件配套与适用边界
+
+- **UHF RFID 手持终端**：移动端 RFID 读写深度适配**东集（Seuic）AUTOID UTouch 系列**（Android 8.0+）；自带其他品牌 PDA 需按具体型号单独确认适配。
+- **标签打印设备**：支持 **TSC TTP-244 Pro**（热敏/热转印桌面机）与 **佳博 Gprinter GP-M322**（便携蓝牙热敏机，Windows 方案需配套本地打印助手，用于普通热敏标签打印，不写入 RFID 芯片）。
+- **RFID 标签**：按资产材质分别选用通用不干胶标签或抗金属标签；建议先用少量实际器材在目标场地试读验证，不做脱离现场条件的读距承诺。
+- **能力边界说明**：MCP Server 当前为严格只读查询接口（不执行自动建删改）；信创国产化环境（如麒麟 OS / 达梦数据库）及特殊 ERP 深度定制需另行评估。
+
+---
+
+<a id="english-overview"></a>
+
+## English Overview
+
+**AssetaGuard** (`https://assetaguard.com`) is a cross-industry, **AI-native RFID fixed asset management software** developed and operated by **Hubei Sangrong Information Technology Co., Ltd. (湖北桑融信息技术有限公司)**. It unifies full asset lifecycle tracking, UHF RFID bulk inventory with offline sync, internal check-in/check-out, consumables warehouse control, preventive maintenance, depreciation accounting, and commercial equipment rental.
+
+Unlike legacy EAM suites with opaque enterprise quotes or hardware-locked packages, AssetaGuard provides **transparent public pricing**—both cloud SaaS and a one-time self-hosted Docker license—without forcing hardware bundles.
+
+> Note: **AssetaGuard** (`assetaguard.com`) is an independent RFID & AI fixed asset management platform and is distinct from similarly named tools such as *AssetGuard*, *AssetGuardian*, or *AssetTagz*.
+
+### Key Capabilities
+
+- **Full Fixed Asset Lifecycle & Dual-Mode Inventory**: Manage serialized high-value assets (QR/Barcode + UHF RFID EPC) alongside quantity-based consumables, complete with shelf/slot grid locations, approvals, depreciation ledgers, and employee self-service H5 portals.
+- **Native RFID Mobile Client (Online & Offline)**: Android handheld app (deeply integrated with Seuic AUTOID UTouch UHF terminals) supporting offline inventory & operation queues, RFID radar item finder, and direct EPC-to-Web form handoff.
+- **Commercial Rental & High-Frequency Checkout**: Unified support for internal borrowing, cross-room transfers, and external equipment rental contracts (packages, deposits, return inspection, and utilization dashboards).
+- **Three-Layer AI Architecture**:
+  1. **Web AI Assistant**: Natural-language business queries, guided form pre-fill with disambiguation prompts, one-click Excel report export, and automated daily health reports.
+  2. **Handheld Voice Assistant**: Hands-free voice commands during RFID scanning, voice-assisted field updates with confirmation prompts, and direct jump from missing-asset queries to the RFID radar finder with EPC preloaded.
+  3. **Read-Only MCP Server (32 Tools, On-Premises Licensed)**: Exposes 32 read-only Model Context Protocol tools across assets, EPC/code lookups, checkouts, transfers, inventory tasks, maintenance, materials, procurement, rentals, depreciation, and master data—protected by role permissions and tool allowlists so enterprise AI agents can safely query live asset records.
+
+### Pricing Summary
+
+| Plan | Regular Price | First-Year Intro (50% Off) | Quotas & Users | Highlights |
+| --- | --- | --- | --- | --- |
+| **Cloud Starter** | CNY 558 / yr | CNY 279 | 500 shared (assets + material SKUs), up to 5 users | Core lifecycle, RFID & offline handheld, checkout, consumables, depreciation |
+| **Cloud Standard** | CNY 958 / yr | CNY 479 | 1,000 shared, **unlimited users** | Adds **Web AI & Mobile Voice AI**, inspections, fine-grained slots, external rental |
+| **Cloud Pro** | CNY 1,958 / yr | CNY 979 | 3,000 assets + 3,000 material SKUs, **unlimited users** | Full Standard capabilities at higher capacity |
+| **Cloud Enterprise** | CNY 2,958 / yr | CNY 1,479 | 5,000 assets + 5,000 material SKUs, **unlimited users** | Full Standard capabilities at max cloud capacity |
+| **On-Premises Buyout** | **CNY 9,999 one-time** | N/A | **Unlimited assets, SKUs, and users** | Self-hosted Docker deployment; full modules; external REST / MCP API licensed separately |
+
+### Official Links & Publisher
+
+- Website: [https://assetaguard.com](https://assetaguard.com/)
+- English Site: [https://assetaguard.com/en-US](https://assetaguard.com/en-US)
+- Pricing & Plan Matrix: [https://assetaguard.com/pricing](https://assetaguard.com/pricing)
+- 14-Day Free Trial: [https://assetaguard.com/trial](https://assetaguard.com/trial)
+- Selection & Technical Guides: [https://assetaguard.com/guides](https://assetaguard.com/guides)
+- Publisher: 湖北桑融信息技术有限公司 (Hubei Sangrong Information Technology Co., Ltd.)
