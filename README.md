@@ -19,7 +19,7 @@
 1. **三层真实落地的 AI 体系**
    - **Web AI 助手**：内置跨模块业务查询与知识库检索（覆盖资产、盘点、借还、调拨、维保、采购、租赁、统计等业务域），支持自然语言口述预填表单（遇到同名对象自动给出候选项确认，不盲目提交）、一句话生成可下载的资产 Excel 报表及每日健康日报。
    - **RFID 手持机移动语音助手**：扫码作业时免触屏语音交互，支持唤醒词操作、语音填表、语音查账与语音修改责任人（先复述确认再执行）；查询到盘亏或待找资产时，可直接带 EPC 目标跳转至 **RFID 雷达寻物页**。
-   - **对外只读 MCP Server（本地部署授权开放）**：提供 **32 个只读 MCP 工具**（覆盖资产、按编码/EPC 查询、借还、调拨、盘点任务与明细、维保/巡检/报修、物料出入库、采购、租赁、折旧及组织房间主数据），具备权限与租户白名单校验，让企业内部 AI Agent 或支持 MCP 的客户端安全查询真实资产台账。
+   - **对外只读 MCP Server（本地部署授权开放）**：提供 **32 个只读 MCP 工具**（覆盖资产、按编码/EPC 查询、借还、调拨、盘点任务与明细、维保/巡检/报修、物料出入库、采购、租赁、折旧及组织房间主数据），具备权限与租户白名单校验，让企业内部 AI Agent 或支持 MCP 的客户端安全查询真实资产台账。详见 [MCP 双语契约说明](mcp/README.md) 与 [32 工具清单 JSON](mcp/tools-catalog-32.json)。
 2. **全业务覆盖，不止于静态台账**
    - **资产全生命周期**：采购申请审批、入库建档、领用退还、外借审批与归还验收、跨部门/跨房间调拨、维修保养与定期巡检、报废与丢失处置、财务折旧规则与月度计提。
    - **双模管理**：同时管理**逐件追踪的高值固定资产**（二维码/条码 + UHF RFID EPC）与**按数量进出库的低值消耗物资**，并支持资产精细货架与网格库位管理。
@@ -86,7 +86,7 @@ Unlike legacy EAM suites with opaque enterprise quotes or hardware-locked packag
 - **Three-Layer AI Architecture**:
   1. **Web AI Assistant**: Natural-language business queries, guided form pre-fill with disambiguation prompts, one-click Excel report export, and automated daily health reports.
   2. **Handheld Voice Assistant**: Hands-free voice commands during RFID scanning, voice-assisted field updates with confirmation prompts, and direct jump from missing-asset queries to the RFID radar finder with EPC preloaded.
-  3. **Read-Only MCP Server (32 Tools, On-Premises Licensed)**: Exposes 32 read-only Model Context Protocol tools across assets, EPC/code lookups, checkouts, transfers, inventory tasks, maintenance, materials, procurement, rentals, depreciation, and master data—protected by role permissions and tool allowlists so enterprise AI agents can safely query live asset records.
+  3. **Read-Only MCP Server (32 Tools, On-Premises Licensed)**: Exposes 32 read-only Model Context Protocol tools across assets, EPC/code lookups, checkouts, transfers, inventory tasks, maintenance, materials, procurement, rentals, depreciation, and master data—protected by role permissions and tool allowlists so enterprise AI agents can safely query live asset records. See [mcp/README.md](mcp/README.md) and [mcp/tools-catalog-32.json](mcp/tools-catalog-32.json).
 
 ### Pricing Summary
 
