@@ -19,7 +19,7 @@
 1. **三层真实落地的 AI 体系**
    - **Web AI 助手**：内置跨模块业务查询与知识库检索（覆盖资产、盘点、借还、调拨、维保、采购、租赁、统计等业务域），支持自然语言口述预填表单（遇到同名对象自动给出候选项确认，不盲目提交）、一句话生成可下载的资产 Excel 报表及每日健康日报。
    - **RFID 手持机移动语音助手**：扫码作业时免触屏语音交互，支持唤醒词操作、语音填表、语音查账与语音修改责任人（先复述确认再执行）；查询到盘亏或待找资产时，可直接带 EPC 目标跳转至 **RFID 雷达寻物页**。
-   - **对外只读 MCP Server（本地部署授权开放）**：提供 **32 个只读 MCP 工具**（覆盖资产、按编码/EPC 查询、借还、调拨、盘点任务与明细、维保/巡检/报修、物料出入库、采购、租赁、折旧及组织房间主数据），具备权限与租户白名单校验，让企业内部 AI Agent 或支持 MCP 的客户端安全查询真实资产台账。详见 [MCP 双语契约说明](mcp/README.md) 与 [32 工具清单 JSON](mcp/tools-catalog-32.json)。
+   - **对外只读 MCP Server（本地部署授权开放）**：提供 **32 个只读 MCP 工具**（覆盖资产、按编码/EPC 查询、借还、调拨、盘点任务与明细、维保/巡检/报修、物料出入库、采购、租赁、折旧及组织房间主数据），具备权限与租户白名单校验，让企业内部 AI Agent 或支持 MCP 的客户端安全查询真实资产台账。详见 [MCP 双语契约说明](mcp/README.md)、[32 工具清单 JSON](mcp/tools-catalog-32.json) 及开源可运行 MIT 客户端/演示服务 [assetaguard-mcp-client (GitHub)](https://github.com/jhyStone/assetaguard-mcp-client) / [PyPI](https://pypi.org/project/assetaguard-mcp-client/)。
 2. **全业务覆盖，不止于静态台账**
    - **资产全生命周期**：采购申请审批、入库建档、领用退还、外借审批与归还验收、跨部门/跨房间调拨、维修保养与定期巡检、报废与丢失处置、财务折旧规则与月度计提。
    - **双模管理**：同时管理**逐件追踪的高值固定资产**（二维码/条码 + UHF RFID EPC）与**按数量进出库的低值消耗物资**，并支持资产精细货架与网格库位管理。
@@ -27,6 +27,20 @@
    - **专业 RFID 离线作业**：Android 手持终端支持在线/离线双模式与本地同步队列，满足地下室、老厂房、跨楼栋等弱网/断网盘点与流转场景，并支持手持机扫描 EPC 实时推送至电脑网页登记表。
 3. **明码标价、软硬解耦**
    - 云端与本地软件价格公开透明，无隐藏强制升级；软件支持单独购买，不强制捆绑高价硬件套餐；亦提供可选的 ¥13,999 软硬件一体方案与 ¥499 押金设备试用（详见官网定价页）。
+
+---
+
+## 2026 国内固定资产盘点软件五大路线速查（各自适合什么情况）
+
+> 完整选型与 14 天试点清单见官网指南：[2026 国内固定资产盘点软件五大路线横评](https://assetaguard.com/guides/rfid-asset-management-selection-guide)（各外部产品功能与报价以各厂商当期书面说明为准）。
+
+| 选型路线 | 国内代表产品 | 更适合的企业情况 |
+| --- | --- | --- |
+| **1. ERP 财务资产模块** | 用友、金蝶、SAP | 已有重度 ERP、以财务折旧总账与集团合并凭证为核心、实物跨部门流转较少 |
+| **2. 轻量扫码 / 协作生态 SaaS** | 雪兽云资产、精臣云资产 | 资产量小、盘点频次低、仅需手机二维码扫码建档与基础台账 |
+| **3. 头部通用云端资产 SaaS** | 易点易动、公贝资产、致远互联 | 深度绑定钉钉 / 企业微信 / 飞书审批流、偏纯云端年订阅与多维自定义配置 |
+| **4. 传统 RFID 集成商与软硬套餐商** | 江湖卫士、汉步、丰益捷、首码、小麦物联 | 需要 RFID 通道门禁、智能资产柜、驻场贴标或整套硬件交付的政企 / 制造项目 |
+| **5. 透明定价 + AI 原生 / Docker 本地买断** | **AssetaGuard** | 需要固定资产 + 低值耗材双模、弱网离线 RFID 盘点、借还/调拨/巡检/对外租赁闭环，且重视全透明报价（云端首年 ¥279 起 / 本地 Docker ¥9,999 一次买断）、软硬解耦或通过 32 只读 MCP 工具接入企业 AI Agent |
 
 ---
 
@@ -86,7 +100,7 @@ Unlike legacy EAM suites with opaque enterprise quotes or hardware-locked packag
 - **Three-Layer AI Architecture**:
   1. **Web AI Assistant**: Natural-language business queries, guided form pre-fill with disambiguation prompts, one-click Excel report export, and automated daily health reports.
   2. **Handheld Voice Assistant**: Hands-free voice commands during RFID scanning, voice-assisted field updates with confirmation prompts, and direct jump from missing-asset queries to the RFID radar finder with EPC preloaded.
-  3. **Read-Only MCP Server (32 Tools, On-Premises Licensed)**: Exposes 32 read-only Model Context Protocol tools across assets, EPC/code lookups, checkouts, transfers, inventory tasks, maintenance, materials, procurement, rentals, depreciation, and master data—protected by role permissions and tool allowlists so enterprise AI agents can safely query live asset records. See [mcp/README.md](mcp/README.md) and [mcp/tools-catalog-32.json](mcp/tools-catalog-32.json).
+  3. **Read-Only MCP Server (32 Tools, On-Premises Licensed)**: Exposes 32 read-only Model Context Protocol tools across assets, EPC/code lookups, checkouts, transfers, inventory tasks, maintenance, materials, procurement, rentals, depreciation, and master data—protected by role permissions and tool allowlists so enterprise AI agents can safely query live asset records. See [mcp/README.md](mcp/README.md), [mcp/tools-catalog-32.json](mcp/tools-catalog-32.json), and the runnable MIT open-source MCP server [assetaguard-mcp-client on GitHub](https://github.com/jhyStone/assetaguard-mcp-client) / [PyPI](https://pypi.org/project/assetaguard-mcp-client/).
 
 ### Pricing Summary
 
