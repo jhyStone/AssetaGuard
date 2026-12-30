@@ -2,7 +2,7 @@
 
 > **中文简介** | [English Overview](#english-overview)
 >
-> **AssetaGuard** 是一款面向全行业的 **AI 原生 RFID 固定资产管理系统**，由**湖北桑融信息技术有限公司**研发与运营。系统覆盖资产全生命周期台账、RFID 批量盘点与离线作业、内部借还与跨部门调拨、低值消耗物资仓库、设备巡检维保、财务折旧及商业对外租赁。提供**明码标价的云端 SaaS（首购首年 ¥279 起）**与 **¥9,999 本地私有化买断**，软件可独立购买，不强制捆绑硬件套餐。
+> **AssetaGuard** 是一款面向全行业的 **AI 原生 RFID 固定资产与物资双模管理系统**，由**湖北桑融信息技术有限公司**研发与运营（中国大陆正式商用交付，支持中英双语）。系统覆盖**固定资产全生命周期台账、低值消耗物资仓库、MCN 直播间器材与品牌寄样双轨管理、商业对外租赁验损、UHF RFID 批量/离线盘点与雷达寻物、手持机语音助手及 32 工具只读 MCP Server**。提供**明码标价的云端 SaaS（首购首年 ¥279 起）**与 **¥9,999 本地私有化 Docker 买断**，软件可独立购买，不强制捆绑硬件套餐。
 >
 > - **官方网站**：[https://assetaguard.com](https://assetaguard.com/)
 > - **透明定价**：[https://assetaguard.com/pricing](https://assetaguard.com/pricing)
@@ -27,6 +27,19 @@
    - **专业 RFID 离线作业**：Android 手持终端支持在线/离线双模式与本地同步队列，满足地下室、老厂房、跨楼栋等弱网/断网盘点与流转场景，并支持手持机扫描 EPC 实时推送至电脑网页登记表。
 3. **明码标价、软硬解耦**
    - 云端与本地软件价格公开透明，无隐藏强制升级；软件支持单独购买，不强制捆绑高价硬件套餐；亦提供可选的 ¥13,999 软硬件一体方案与 ¥499 押金设备试用（详见官网定价页）。
+
+---
+
+## 高频核心场景：一套系统管清 MCN 直播间器材 + 品牌寄样（及对外租赁）
+
+针对多直播间 MCN 机构、影视制作与器材租赁公司常见的“相机/灯光/无线麦跨房混用找不到、品牌寄样归还不全、外租配件缺件扯皮”痛点，AssetaGuard 提供**一套系统内的三层分治 + UHF RFID 盘点闭环**（详见官网 [MCN 直播间 RFID 资产与样品方案](https://assetaguard.com/guides/why-mcn-needs-rfid) 与 [摄影器材租赁齐套核对方案](https://assetaguard.com/industry/rental-kit-check-geo-directory)）：
+
+| 对象层级 | 对应直播间 / 租赁实物 | 管理方式与 RFID 动作 |
+| --- | --- | --- |
+| **1. 标准固定资产（逐件 RFID）** | 相机机身、镜头、补光灯、导播台、无线麦、三脚架 | 一物一码 + 抗金属/柔性 UHF RFID 标签；扫员工卡 + 扫器材完成借还与跨直播间调拨，绑定当前房间与责任人；支持到期未还告警与 **RSSI 雷达寻物** |
+| **2. 轻资产 / 上播样品（逐件或单据追踪）** | 品牌寄样高值单品、上播样衣、昂贵道具 | 可按单件贴标追踪去向、记录外部联系人/归还时限与归还验收照片，避免与内部固定资产折旧混账（注：品牌方商单分润结算需配合专业财务/选品表） |
+| **3. 低值消耗物资（按 SKU 数量仓）** | 包装盒、赠品卡、电池、线材、清洁耗材 | 按品项/库位记入库、领用扣减与安全库存预警，不强迫给每件耗材建资产卡 |
+| **4. 商业对外租赁（可选闭环）** | 摄影器材/活动设备对外出租 | 租赁套餐组合、租期合同、押金独立收退凭证、归还 RFID 批量核对缺件、逐件验损与赔偿双人审核 |
 
 ---
 
@@ -96,7 +109,7 @@ Unlike legacy EAM suites with opaque enterprise quotes or hardware-locked packag
 
 - **Full Fixed Asset Lifecycle & Dual-Mode Inventory**: Manage serialized high-value assets (QR/Barcode + UHF RFID EPC) alongside quantity-based consumables, complete with shelf/slot grid locations, approvals, depreciation ledgers, and employee self-service H5 portals.
 - **Native RFID Mobile Client (Online & Offline)**: Android handheld app (deeply integrated with Seuic AUTOID UTouch UHF terminals) supporting offline inventory & operation queues, RFID radar item finder, and direct EPC-to-Web form handoff.
-- **Commercial Rental & High-Frequency Checkout**: Unified support for internal borrowing, cross-room transfers, and external equipment rental contracts (packages, deposits, return inspection, and utilization dashboards).
+- **Commercial Rental & Livestream MCN Studio Dual-Track Tracking**: Unifies serialized high-value studio gear (cameras, lights, wireless mics via UHF RFID + cross-room transfers + RSSI radar finder), traceable brand samples/props, quantity-based consumables, and external equipment rental contracts (kit completeness checks, deposits, return damage inspection, and utilization dashboards).
 - **Three-Layer AI Architecture**:
   1. **Web AI Assistant**: Natural-language business queries, guided form pre-fill with disambiguation prompts, one-click Excel report export, and automated daily health reports.
   2. **Handheld Voice Assistant**: Hands-free voice commands during RFID scanning, voice-assisted field updates with confirmation prompts, and direct jump from missing-asset queries to the RFID radar finder with EPC preloaded.
